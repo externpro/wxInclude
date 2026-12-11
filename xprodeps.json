@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "catalog": "externpro/wxInclude",
+  "pins_sha256": "61c6ed1c1ff9af63f23fc0c2539387f9beee2adf0c90b0fd9e1d1bbe99793040",
+  "aliases": {"BZip2": "bzip2", "Boost": "boost", "CURL": "curl", "Ceres": "ceres-solver", "EXPAT": "libexpat", "Eigen3": "eigen", "GEOS": "geos", "GLEW": "glew", "GTest": "googletest", "HDF5": "hdf5", "Jasper": "jasper", "LibSSH2": "libssh2", "Libssh2": "libssh2", "Lua": "lua", "OpenSSL": "openssl", "Patch": "patch", "Protobuf": "protobuf", "ZLIB": "zlib", "wx": "wxWidgets", "wxwidgets": "wxWidgets"},
+  "nodes": {
+    "wxInclude": {"repo": "github.com/externpro/wxInclude", "tag": "xpv1.2.5", "manifest_sha256": "d644b921e86d676c505897025cb58c8173e823b50851695ccebc23ad555b4bb2", "origin": "catalog", "desc": "embed resources into cross-platform code", "license": "[wxWindows](http://wiki.wxwidgets.org/Embedding_PNG_Images 'assumed wxWindows license, since source can be downloaded from wxWiki')", "web": "http://wiki.wxwidgets.org/Embedding_PNG_Images", "xpdiff": "intro", "base": "v1.0"},
+    "boost": {"repo": "github.com/externpro/boost", "tag": "xpv1.92.0.3", "manifest_sha256": "ce88e09f2cc6827042aba6462a70e20047d9f31bb126ce1753b2a506edd9c35d", "origin": "catalog", "desc": "libraries that give C++ a boost", "license": "[BSL-1.0](http://www.boost.org/users/license.html 'Boost Software License')", "web": "http://www.boost.org/ 'Boost website'", "upstream": "github.com/boostorg/boost", "xpdiff": "native", "base": "boost-1.92.0"},
+    "bzip2": {"repo": "github.com/externpro/bzip2", "tag": "xpv1.0.8.5", "manifest_sha256": "9aac20e3725940f8410613c1c261195435cc4ec68c74bf80a6b8b5af5a3f4fbe", "origin": "catalog", "desc": "lossless block-sorting data compression library", "license": "[bzip2-1.0.6](https://spdx.org/licenses/bzip2-1.0.6.html 'BSD-like, modified zlib license')", "web": "https://sourceware.org/bzip2/", "upstream": "github.com/opencor/bzip2", "xpdiff": "intro", "base": "bzip2-1.0.8"},
+    "zlib": {"repo": "github.com/externpro/zlib", "tag": "xpv1.3.2.1", "manifest_sha256": "8d79b8d67c6027ad763e003fc26dc7d5b04595e354717888800a4da34fbd8a81", "origin": "catalog", "desc": "a general-purpose lossless data-compression library", "license": "[Zlib](https://zlib.net/zlib_license.html 'zlib/libpng license, see https://en.wikipedia.org/wiki/Zlib_License')", "web": "https://zlib.net/ 'zlib website'", "upstream": "github.com/madler/zlib", "xpdiff": "patch", "base": "v1.3.2"}
+  },
+  "edges": [
+    {"dependent": "wxInclude", "dependency": "boost", "kind": "pvt_dep", "expected": {"repo": "github.com/externpro/boost", "tag": "xpv1.92.0.3", "manifest_sha256": "ce88e09f2cc6827042aba6462a70e20047d9f31bb126ce1753b2a506edd9c35d"}, "mismatch": false},
+    {"dependent": "boost", "dependency": "bzip2", "kind": "dep", "expected": {"repo": "github.com/externpro/bzip2", "tag": "xpv1.0.8.5", "manifest_sha256": "9aac20e3725940f8410613c1c261195435cc4ec68c74bf80a6b8b5af5a3f4fbe"}, "mismatch": false},
+    {"dependent": "boost", "dependency": "zlib", "kind": "dep", "expected": {"repo": "github.com/externpro/zlib", "tag": "xpv1.3.2.1", "manifest_sha256": "8d79b8d67c6027ad763e003fc26dc7d5b04595e354717888800a4da34fbd8a81"}, "mismatch": false}
+  ]
+}
